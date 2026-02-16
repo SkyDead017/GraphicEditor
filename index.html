@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Графический редактор 2D/3D</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Графический редактор</h1>
+            <div class="subtitle">2D и 3D редактор с методами TSRMP</div>
+            
+            <div class="editor-selector">
+                <button class="editor-btn active" id="editor2D">
+                    <i class="fas fa-square"></i> 2D Редактор
+                </button>
+                <button class="editor-btn" id="editor3D">
+                    <i class="fas fa-cube"></i> 3D Редактор
+                </button>
+            </div>
+        </header>
+        
+        <!-- 2D Редактор -->
+        <div id="editor2DContainer" class="editor-container active">
+            <div class="interface">
+                <div class="toolbar">
+                    <h2>Режимы работы</h2>
+                    <div class="mode-selector">
+                        <button class="mode-btn active" id="createMode2D">
+                            <i class="fas fa-pencil-alt"></i> Создать линию
+                        </button>
+                        <button class="mode-btn" id="createLineManualMode2D">
+                            <i class="fas fa-ruler"></i> Линия (ручной ввод)
+                        </button>
+                        <button class="mode-btn" id="editMode2D">
+                            <i class="fas fa-edit"></i> Редактировать
+                        </button>
+                        <button class="mode-btn" id="deleteMode2D">
+                            <i class="fas fa-trash-alt"></i> Удалить
+                        </button>
+                        <button class="mode-btn" id="groupMode2D">
+                            <i class="fas fa-object-group"></i> Группировать
+                        </button>
+                    </div>
+                    
+                    <h2>Управление группами</h2>
+                    <div class="group-controls">
+                        <button class="group-btn" id="ungroupBtn2D">Разгруппировать</button>
+                        <button class="group-btn" id="clearGroupsBtn2D">Очистить группы</button>
+                    </div>
+                    
+                    <h2>Преобразования TSRM</h2>
+                    <div class="transform-controls">
+                        <button class="tsrm-btn" id="translateBtn2D">
+                            <i class="fas fa-arrows-alt"></i> Перемещение (T)
+                        </button>
+                        <button class="tsrm-btn" id="scaleBtn2D">
+                            <i class="fas fa-expand-alt"></i> Масштабирование (S)
+                        </button>
+                        <button class="tsrm-btn" id="rotateBtn2D">
+                            <i class="fas fa-redo-alt"></i> Поворот (R)
+                        </button>
+                        <button class="tsrm-btn" id="mirrorBtn2D">
+                            <i class="fas fa-exchange-alt"></i> Зеркало (M)
+                        </button>
+                    </div>
+
+                    <h2>Управление камерой 2D</h2>
+                    <div class="camera-controls">
+                        <button class="camera-btn" id="resetCamera2D">
+                            <i class="fas fa-sync-alt"></i> Сброс камеры
+                        </button>
+                    </div>
+                    
+                    <button class="mode-btn" id="coordSystemBtn2D">
+                        <i class="fas fa-bullseye"></i> Показать систему координат
+                    </button>
+                </div>
+                
+                <div class="canvas-container">
+                    <h2>Рабочая область 2D</h2>
+                    <canvas id="drawingCanvas2D"></canvas>
+                    <div class="status-bar" id="statusBar2D">
+                        Готов к работе. Выберите режим и начните создавать линии.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3D Редактор -->
+        <div id="editor3DContainer" class="editor-container">
+            <div class="interface">
+                <div class="toolbar">
+                    <h2>Режимы работы 3D</h2>
+                    <div class="mode-selector">
+                        <button class="mode-btn" id="createPointMode3D">
+                            <i class="fas fa-circle"></i> Создать точку
+                        </button>
+                        <button class="mode-btn active" id="createMode3D">
+                            <i class="fas fa-cube"></i> Создать линию
+                        </button>
+                        <button class="mode-btn" id="createLineManualMode3D">
+                            <i class="fas fa-ruler"></i> Линия (ручной ввод)
+                        </button>
+                        <button class="mode-btn" id="createCubeMode3D">
+                            <i class="fas fa-cube"></i> Создать куб
+                        </button>
+                        <button class="mode-btn" id="editMode3D">
+                            <i class="fas fa-edit"></i> Редактировать
+                        </button>
+                        <button class="mode-btn" id="deleteMode3D">
+                            <i class="fas fa-trash-alt"></i> Удалить
+                        </button>
+                        <button class="mode-btn" id="groupMode3D">
+                            <i class="fas fa-object-group"></i> Группировать
+                        </button>
+                    </div>
+                    
+                    <h2>Управление группами</h2>
+                    <div class="group-controls">
+                        <button class="group-btn" id="ungroupBtn3D">Разгруппировать</button>
+                        <button class="group-btn" id="clearGroupsBtn3D">Очистить группы</button>
+                    </div>
+                    
+                    <h2>Преобразования TSRMP</h2>
+                    <div class="transform-controls">
+                        <button class="tsrm-btn" id="translateBtn3D">
+                            <i class="fas fa-arrows-alt"></i> Перемещение (T)
+                        </button>
+                        <button class="tsrm-btn" id="scaleBtn3D">
+                            <i class="fas fa-expand-alt"></i> Масштабирование (S)
+                        </button>
+                        <button class="tsrm-btn" id="rotateBtn3D">
+                            <i class="fas fa-redo-alt"></i> Поворот (R)
+                        </button>
+                        <button class="tsrm-btn" id="mirrorBtn3D">
+                            <i class="fas fa-exchange-alt"></i> Зеркало (M)
+                        </button>
+                        <button class="tsrm-btn" id="projectBtn3D">
+                            <i class="fas fa-project-diagram"></i> Проецирование (P)
+                        </button>
+                    </div>
+
+                    <h2>Управление камерой 3D</h2>
+                    <div class="camera-controls">
+                        <button class="camera-btn" id="resetCamera3D">
+                            <i class="fas fa-sync-alt"></i> Сброс камеры
+                        </button>
+                        <button class="camera-btn" id="togglePerspective3D">
+                            <i class="fas fa-cube"></i> Сменить проекцию
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="canvas-container">
+                    <h2>Рабочая область 3D</h2>
+                    <div class="z-controls">
+                        <div class="z-controls-group">
+                            <button class="z-btn" id="decreaseZ3D">Q - Уменьшить Z</button>
+                            <span class="z-value">Z: <span id="currentZValue3D">0.0</span></span>
+                            <button class="z-btn" id="increaseZ3D">W - Увеличить Z</button>
+                        </div>
+                    </div>
+                    <canvas id="drawingCanvas3D"></canvas>
+                    <div class="status-bar" id="statusBar3D">
+                        3D редактор готов к работе. Создавайте линии в 3D пространстве.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Диалоговые окна для 2D -->
+        <div id="translateDialog2D" class="dialog">
+            <h3>Перемещение (Translate) 2D</h3>
+            <div class="dialog-content">
+                <div class="input-group">
+                    <label>Сдвиг по X (клетки):</label>
+                    <input type="number" id="translateX2D" step="0.5" value="2">
+                </div>
+                <div class="input-group">
+                    <label>Сдвиг по Y (клетки):</label>
+                    <input type="number" id="translateY2D" step="0.5" value="1">
+                </div>
+                <div class="dialog-buttons">
+                    <button class="dialog-btn apply apply-transform-2d">Применить</button>
+                    <button class="dialog-btn cancel cancel-transform">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="scaleDialog2D" class="dialog">
+            <h3>Масштабирование (Scale) 2D</h3>
+            <div class="dialog-content">
+                <div class="input-group">
+                    <label>Масштаб по X:</label>
+                    <input type="number" id="scaleX2D" step="0.1" value="1.5">
+                </div>
+                <div class="input-group">
+                    <label>Масштаб по Y:</label>
+                    <input type="number" id="scaleY2D" step="0.1" value="1.5">
+                </div>
+                <div class="dialog-buttons">
+                    <button class="dialog-btn apply apply-transform-2d">Применить</button>
+                    <button class="dialog-btn cancel cancel-transform">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="rotateDialog2D" class="dialog">
+            <h3>Поворот (Rotate) 2D</h3>
+            <div class="dialog-content">
+                <div class="input-group">
+                    <label>Угол поворота (градусы):</label>
+                    <input type="number" id="rotateAngle2D" step="1" value="45">
+                </div>
+                <div class="dialog-buttons">
+                    <button class="dialog-btn apply apply-transform-2d">Применить</button>
+                    <button class="dialog-btn cancel cancel-transform">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mirrorDialog2D" class="dialog">
+            <h3>Зеркальное отражение (Mirror) 2D</h3>
+            <div class="dialog-content">
+                <div class="radio-group">
+                    <label><input type="radio" name="mirrorAxis2D" value="x" checked> Отражение относительно оси Y</label>
+                    <label><input type="radio" name="mirrorAxis2D" value="y"> Отражение относительно оси X</label>
+                    <label><input type="radio" name="mirrorAxis2D" value="xy"> Отражение относительно начала координат</label>
+                </div>
+                <div class="dialog-buttons">
+                    <button class="dialog-btn apply apply-transform-2d">Применить</button>
+                    <button class="dialog-btn cancel cancel-transform">Отмена</button>
+                </div>
+            </div>
+        </div>
+        <div id="createLineManualDialog2D" class="dialog">
+            <h3>Создание линии 2D</h3>
+            <div class="dialog-content">
+                <h4>Начальная точка:</h4>
+                <div class="input-group">
+                    <label>Координата X1:</label>
+                    <input type="number" id="lineX1_2D" step="0.5" value="0">
+                </div>
+                <div class="input-group">
+                    <label>Координата Y1:</label>
+                    <input type="number" id="lineY1_2D" step="0.5" value="0">
+                </div>
+                
+                <h4>Конечная точка:</h4>
+                <div class="input-group">
+                    <label>Координата X2:</label>
+                    <input type="number" id="lineX2_2D" step="0.5" value="2">
+                </div>
+                <div class="input-group">
+                    <label>Координата Y2:</label>
+                    <input type="number" id="lineY2_2D" step="0.5" value="2">
+                </div>
+                <div class="dialog-buttons">
+                    <button class="dialog-btn apply apply-transform-2d">Создать</button>
+                    <button class="dialog-btn cancel cancel-transform">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Диалоговые окна для 3D -->
+        <div id="translateDialog3D" class="dialog">
+            <h3>Перемещение (Translate) 3D</h3>
+            <div class="dialog-content">
+                <div class="input-group">
+                    <label>Сдвиг по X:</label>
+                    <input type="number" id="translateX3D" step="0.5" value="2">
+                </div>
+                <div class="input-group">
+                    <label>Сдвиг по Y:</label>
+                    <input type="number" id="translateY3D" step="0.5" value="1">
+                </div>
+                <div class="input-group">
+                    <label>Сдвиг по Z:</label>
+                    <input type="number" id="translateZ3D" step="0.5" value="0">
+                </div>
+                <div class="dialog-buttons">
+                    <button class="dialog-btn apply apply-transform-3d">Применить</button>
+                    <button class="dialog-btn cancel cancel-transform">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="scaleDialog3D" class="dialog">
+            <h3>Масштабирование (Scale) 3D</h3>
+            <div class="dialog-content">
+                <div class="input-group">
+                    <label>Масштаб по X:</label>
+                    <input type="number" id="scaleX3D" step="0.1" value="1.5">
+                </div>
+                <div class="input-group">
+                    <label>Масштаб по Y:</label>
+                    <input type="number" id="scaleY3D" step="0.1" value="1.5">
+                </div>
+                <div class="input-group">
+                    <label>Масштаб по Z:</label>
+                    <input type="number" id="scaleZ3D" step="0.1" value="1.5">
+                </div>
+                <div class="dialog-buttons">
+                    <button class="dialog-btn apply apply-transform-3d">Применить</button>
+                    <button class="dialog-btn cancel cancel-transform">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="rotateDialog3D" class="dialog">
+            <h3>Поворот (Rotate) 3D</h3>
+            <div class="dialog-content">
+                <div class="input-group">
+                    <label>Угол X (градусы):</label>
+                    <input type="number" id="rotateX3D" step="1" value="0">
+                </div>
+                <div class="input-group">
+                    <label>Угол Y (градусы):</label>
+                    <input type="number" id="rotateY3D" step="1" value="0">
+                </div>
+                <div class="input-group">
+                    <label>Угол Z (градусы):</label>
+                    <input type="number" id="rotateZ3D" step="1" value="45">
+                </div>
+                <div class="dialog-buttons">
+                    <button class="dialog-btn apply apply-transform-3d">Применить</button>
+                    <button class="dialog-btn cancel cancel-transform">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mirrorDialog3D" class="dialog">
+            <h3>Зеркальное отражение (Mirror) 3D</h3>
+            <div class="dialog-content">
+                <div class="radio-group">
+                    <label><input type="radio" name="mirrorAxis3D" value="x" checked> Отражение по оси X</label>
+                    <label><input type="radio" name="mirrorAxis3D" value="y"> Отражение по оси Y</label>
+                    <label><input type="radio" name="mirrorAxis3D" value="z"> Отражение по оси Z</label>
+                    <label><input type="radio" name="mirrorAxis3D" value="xy"> Отражение по осям XY</label>
+                    <label><input type="radio" name="mirrorAxis3D" value="xyz"> Отражение по всем осям</label>
+                </div>
+                <div class="dialog-buttons">
+                    <button class="dialog-btn apply apply-transform-3d">Применить</button>
+                    <button class="dialog-btn cancel cancel-transform">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="projectDialog3D" class="dialog">
+            <h3>Триметрическое проецирование</h3>
+            <div class="dialog-content">
+                <div id="trimetricParams">
+                    <h4>Параметры триметрической проекции:</h4>
+                    <div class="input-group">
+                        <label>Угол φ (град):</label>
+                        <input type="number" id="projectionPhi" value="30" step="1">
+                    </div>
+                    <div class="input-group">
+                        <label>Угол θ (град):</label>
+                        <input type="number" id="projectionTheta" value="60" step="1">
+                    </div>
+                    <div class="input-group">
+                        <label>Расстояние Zc:</label>
+                        <input type="number" id="projectionZc" value="10" step="0.1">
+                    </div>
+                    <p><em>Проекция выполняется на плоскость XY с точками схода по всем осям</em></p>
+                </div>
+                
+                <div class="dialog-buttons">
+                    <button class="dialog-btn apply apply-transform-3d">Применить</button>
+                    <button class="dialog-btn cancel cancel-transform">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Новые диалоговые окна для 3D -->
+        <div id="createPointDialog3D" class="dialog">
+            <h3>Создание точки</h3>
+            <div class="dialog-content">
+                <div class="input-group">
+                    <label>Координата X:</label>
+                    <input type="number" id="pointX" step="0.5" value="0">
+                </div>
+                <div class="input-group">
+                    <label>Координата Y:</label>
+                    <input type="number" id="pointY" step="0.5" value="0">
+                </div>
+                <div class="input-group">
+                    <label>Координата Z:</label>
+                    <input type="number" id="pointZ" step="0.5" value="0">
+                </div>
+                <div class="dialog-buttons">
+                    <button class="dialog-btn apply apply-transform-3d">Создать</button>
+                    <button class="dialog-btn cancel cancel-transform">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="createLineManualDialog3D" class="dialog">
+            <h3>Создание линии</h3>
+            <div class="dialog-content">
+                <h4>Начальная точка:</h4>
+                <div class="input-group">
+                    <label>Координата X1:</label>
+                    <input type="number" id="lineX1" step="0.5" value="0">
+                </div>
+                <div class="input-group">
+                    <label>Координата Y1:</label>
+                    <input type="number" id="lineY1" step="0.5" value="0">
+                </div>
+                <div class="input-group">
+                    <label>Координата Z1:</label>
+                    <input type="number" id="lineZ1" step="0.5" value="0">
+                </div>
+                
+                <h4>Конечная точка:</h4>
+                <div class="input-group">
+                    <label>Координата X2:</label>
+                    <input type="number" id="lineX2" step="0.5" value="2">
+                </div>
+                <div class="input-group">
+                    <label>Координата Y2:</label>
+                    <input type="number" id="lineY2" step="0.5" value="2">
+                </div>
+                <div class="input-group">
+                    <label>Координата Z2:</label>
+                    <input type="number" id="lineZ2" step="0.5" value="0">
+                </div>
+                <div class="dialog-buttons">
+                    <button class="dialog-btn apply apply-transform-3d">Создать</button>
+                    <button class="dialog-btn cancel cancel-transform">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="createCubeDialog3D" class="dialog">
+            <h3>Создание куба</h3>
+            <div class="dialog-content">
+                <div class="input-group">
+                    <label>Длина стороны:</label>
+                    <input type="number" id="cubeSide" step="0.5" value="2" min="0.1">
+                </div>
+                <p><em>Дальняя нижняя точка будет в координате (0,0,0)</em></p>
+                <div class="dialog-buttons">
+                    <button class="dialog-btn apply apply-transform-3d">Создать</button>
+                    <button class="dialog-btn cancel cancel-transform">Отмена</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>Инструкция по использованию:</h3>
+            <p><strong>2D Редактор:</strong> Работа с линиями в двухмерном пространстве с системой координат (0,0) в центре.</p>
+            <p><strong>3D Редактор:</strong> Работа с линиями в трехмерном пространстве с дополнительной операцией проецирования. Используйте Q/W для изменения координаты Z.</p>
+            <p><strong>Преобразования TSRM+P:</strong></p>
+            <ul>
+                <li><strong>T (Translate)</strong> - перемещение объекта</li>
+                <li><strong>S (Scale)</strong> - масштабирование относительно центра</li>
+                <li><strong>R (Rotate)</strong> - поворот относительно осей</li>
+                <li><strong>M (Mirror)</strong> - зеркальное отражение</li>
+                <li><strong>P (Projection)</strong> - проецирование на плоскости (только 3D)</li>
+            </ul>
+            <p><em>Все преобразования работают в системе координат с центром (0,0,0)!</em></p>
+        </div>
+        
+        <footer>
+            Графический редактор 2D/3D &copy; 2025 | Камалетдинов Максим РИС-23-2б
+        </footer>
+    </div>
+
+    <script src="graphicEditor2D.js"></script>
+    <script src="graphicEditor3D.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
